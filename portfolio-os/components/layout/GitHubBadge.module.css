@@ -6,7 +6,7 @@
   position: fixed;
   top: 1.15rem;
   right: 1.25rem;
-  z-index: 45; /* Sits right above main page flow, below modals/drawers */
+  z-index: var(--z-badge); /* Sits right above main page flow, below modals/drawers */
   pointer-events: none;
   opacity: 0;
   transform: translateY(-8px) scale(0.96);
@@ -96,7 +96,7 @@
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #10b981; /* Green live dot */
+  background: var(--status-success); /* Green live dot */
   box-shadow: 0 0 6px rgba(16, 185, 129, 0.7);
   animation: pulseIndicator 2.2s infinite ease-in-out;
 }

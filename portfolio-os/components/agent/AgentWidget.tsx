@@ -1620,7 +1620,7 @@ export function AgentWidget({ open, onOpen, onClose }: AgentWidgetProps) {
                       {formatBytes(chat.bytesLoaded ?? 0)} of{' '}
                       {formatBytes(chat.bytesTotal)}. Downloading ONNX weights...
                       {selectedModelChoice === 'smollm2_portfolio_custom' && (
-                        <span style={{ display: 'block', fontSize: '0.75rem', opacity: 0.9, marginTop: '2px', color: 'var(--accent-primary, #60a5fa)' }}>
+                        <span style={{ display: 'block', fontSize: 'var(--text-fine)', opacity: 0.9, marginTop: '2px', color: 'var(--status-info)' }}>
                           ★ This is a fine-tuned version of smollm2_portfolio.
                         </span>
                       )}
@@ -1686,26 +1686,34 @@ export function AgentWidget({ open, onOpen, onClose }: AgentWidgetProps) {
                             <div
                               key={item.role}
                               className={`${styles.modelPopoverItem}${isSelected ? ` ${styles.modelPopoverItemSelected}` : ''}`}
-                              onClick={() => handleSelectModel(item)}
+                              role="group"
+                              aria-label={item.name}
                             >
-                              <div className={styles.modelPopoverItemLeft}>
-                                <span className={styles.modelCheckmark}>{isSelected ? '✓' : ''}</span>
+                              <button
+                                type="button"
+                                className={styles.modelPopoverItemLeft}
+                                onClick={() => handleSelectModel(item)}
+                                aria-pressed={isSelected}
+                                style={{ background: 'transparent', border: 'none', padding: 0, cursor: 'pointer', textAlign: 'left', flex: 1, color: 'inherit' }}
+                              >
+                                <span className={styles.modelCheckmark} aria-hidden="true">{isSelected ? '✓' : ''}</span>
                                 <div className={styles.modelPopoverItemText}>
                                   <span className={styles.modelPopoverItemTitle}>{item.name}</span>
                                   <span className={styles.modelPopoverItemSubtitle}>
                                     {item.badge} · {item.size}
                                   </span>
                                 </div>
-                              </div>
+                              </button>
                               <div className={styles.modelPopoverItemRight}>
                                 {item.role !== 'none' && isDownloaded ? (
                                   <button
                                     type="button"
                                     className={styles.modelRemoveBtn}
                                     title="Remove model from cache"
+                                    aria-label={`Remove ${item.name} from cache`}
                                     onClick={(e) => void handleRemoveModel(e, item)}
                                   >
-                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
                                       <path d="M3 6h18M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2" />
                                     </svg>
                                   </button>
@@ -1787,6 +1795,7 @@ export function AgentWidget({ open, onOpen, onClose }: AgentWidgetProps) {
                       <textarea
                         ref={inputRef}
                         className={styles.input}
+                        aria-label="Ask the portfolio assistant"
                         value={draft}
                         rows={2}
                         placeholder={

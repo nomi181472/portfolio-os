@@ -1,0 +1,141 @@
+.gauge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-tight);
+  background: var(--fill-faint);
+  border: var(--border-hair) solid var(--rule-strong);
+  border-radius: var(--radius-control);
+  padding: 4px 8px;
+  font-family: var(--font-data);
+  font-size: var(--text-fine);
+  max-width: 100%;
+  flex-wrap: wrap;
+}
+
+.compact {
+  gap: 6px;
+}
+
+.metric {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.metricWide {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.emoji {
+  font-size: var(--text-micro);
+  line-height: 1;
+}
+
+.divider {
+  opacity: 0.35;
+  color: var(--ink-faint);
+}
+
+.score {
+  color: var(--ink-bright);
+  font-weight: 700;
+}
+
+.labelQuiet {
+  color: var(--ink-quiet);
+  font-weight: 500;
+}
+
+.labelAgentic {
+  color: var(--status-info-soft);
+  font-weight: 600;
+}
+
+.labelCopilot {
+  color: var(--status-accent);
+  font-weight: 600;
+}
+
+.labelNative {
+  color: var(--status-success);
+  font-weight: 600;
+}
+
+.scoreSuccess {
+  color: var(--status-success);
+  font-weight: 700;
+}
+
+.scoreSignal {
+  color: var(--signal);
+  font-weight: 700;
+}
+
+.track {
+  width: 24px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--fill-strong);
+  overflow: hidden;
+  display: inline-block;
+}
+
+.trackWide {
+  width: 26px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--fill-strong);
+  overflow: hidden;
+  display: inline-block;
+}
+
+.fill {
+  display: block;
+  height: 100%;
+}
+
+.fillAgentic {
+  background: var(--status-info);
+}
+
+.fillCopilot {
+  background: var(--status-accent-strong);
+}
+
+.fillNative {
+  background: var(--status-success);
+}
+
+.fillSignal {
+  background: var(--signal);
+}
+
+.toneBalance {
+  color: var(--ink-bright);
+  font-weight: 500;
+}
+
+.toneDesign {
+  color: var(--status-cyan);
+}
+
+.toneSupport {
+  color: var(--status-teal);
+}
+
+.toneSky {
+  color: var(--status-sky);
+  font-weight: 600;
+}
+
+.toneSignal {
+  color: var(--signal);
+  font-weight: 600;
+}
+
+.toneRose {
+  color: var(--status-rose);
+  font-weight: 600;
+}

@@ -237,6 +237,7 @@ export function VoiceRecorderButton({ onSendAudio, disabled = false }: VoiceReco
             className={styles.cancelBtn}
             onClick={cancelRecording}
             title="Cancel recording (discard)"
+            aria-label="Cancel recording"
           >
             ✕
           </button>
@@ -247,8 +248,9 @@ export function VoiceRecorderButton({ onSendAudio, disabled = false }: VoiceReco
               className={styles.sendAudioBtn}
               onClick={stopAndSend}
               title="Send voice note"
+              aria-label="Send voice note"
             >
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z" />
               </svg>
             </button>

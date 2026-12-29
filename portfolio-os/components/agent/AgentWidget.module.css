@@ -9,7 +9,7 @@
   position: fixed;
   inset-block-end: var(--space);
   inset-inline-end: var(--space);
-  z-index: 40;
+  z-index: var(--z-rail);
   display: flex;
   flex-direction: column;
   align-items: flex-end;
@@ -26,7 +26,7 @@
   backdrop-filter: blur(12px);
   color: var(--ink);
   font: inherit;
-  font-size: 0.875rem;
+  font-size: var(--text-meta);
   box-shadow: 0 8px 24px rgb(0 0 0 / 0.28);
   display: inline-flex;
   align-items: center;
@@ -63,7 +63,7 @@
 .widgetEnlarged {
   position: fixed;
   inset: 0;
-  z-index: 9999;
+  z-index: var(--z-modal);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -110,13 +110,13 @@
 
 .title {
   margin: 0;
-  font-size: 0.9375rem;
+  font-size: var(--text-sub);
   color: var(--ink-bright);
 }
 
 .subtitle {
   margin: 0.125rem 0 0;
-  font-size: 0.75rem;
+  font-size: var(--text-fine);
   color: var(--ink-faint);
 }
 
@@ -127,7 +127,7 @@
   border: 0;
   background: none;
   color: var(--ink-quiet);
-  font-size: 1.25rem;
+  font-size: var(--text-title-sm);
   line-height: 1;
   padding: 0 var(--space-hair);
   display: inline-flex;
@@ -149,14 +149,14 @@
 .status {
   margin: 0;
   padding: var(--space) var(--space) 0;
-  font-size: 0.8125rem;
+  font-size: var(--text-small);
   color: var(--ink-quiet);
 }
 
 .fallbackWarning {
   margin: 0;
   padding: var(--space-tight) var(--space);
-  font-size: 0.75rem;
+  font-size: var(--text-fine);
   background: var(--fill-faint);
   border-bottom: 1px solid var(--rule);
   color: var(--ink-quiet);
@@ -176,7 +176,7 @@
   border: none;
   color: var(--ink-faint);
   cursor: pointer;
-  font-size: 0.875rem;
+  font-size: var(--text-meta);
   line-height: 1;
   padding: 0 var(--space-hair);
 }
@@ -207,14 +207,14 @@
 }
 
 .brainLabel {
-  font-size: 0.75rem;
+  font-size: var(--text-fine);
   letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--ink-faint);
 }
 
 .brainDetail {
-  font-size: 0.8125rem;
+  font-size: var(--text-small);
   color: var(--ink-quiet);
 }
 
@@ -227,7 +227,7 @@
 }
 
 .brainNote {
-  font-size: 0.8125rem;
+  font-size: var(--text-small);
   color: var(--ink-faint);
   margin: 0;
 }
@@ -246,7 +246,7 @@
 }
 
 .modelListTitle {
-  font-size: 0.75rem;
+  font-size: var(--text-fine);
   font-weight: 600;
   color: var(--ink-quiet);
   margin: 0;
@@ -272,7 +272,7 @@
   justify-content: space-between;
   color: var(--ink-quiet);
   font: inherit;
-  font-size: 0.8125rem;
+  font-size: var(--text-small);
   text-align: left;
 }
 
@@ -293,7 +293,7 @@
 }
 
 .modelTabBadge {
-  font-size: 0.75rem;
+  font-size: var(--text-fine);
   color: var(--ink-faint);
 }
 
@@ -316,13 +316,13 @@
 
 .modelDetailTitle {
   margin: 0;
-  font-size: 0.875rem;
+  font-size: var(--text-meta);
   font-weight: 600;
   color: var(--ink-bright);
 }
 
 .modelDetailBadge {
-  font-size: 0.75rem;
+  font-size: var(--text-fine);
   color: var(--ink-quiet);
   background: var(--fill);
   padding: var(--space-hair) var(--space-tight);
@@ -330,7 +330,7 @@
 }
 
 .modelActiveBadge {
-  font-size: 0.8125rem;
+  font-size: var(--text-small);
   font-weight: 600;
   color: var(--ink-bright);
 }
@@ -366,7 +366,7 @@
 
 .brainButton {
   font: inherit;
-  font-size: 0.8125rem;
+  font-size: var(--text-small);
   color: var(--ink);
   background: var(--fill);
   border: 1px solid var(--rule-strong);
@@ -389,7 +389,7 @@
  * numbers change between turns.
  */
 .brainTimings {
-  font-size: 0.75rem;
+  font-size: var(--text-fine);
   color: var(--ink-faint);
   margin: 0;
   font-variant-numeric: tabular-nums;
@@ -413,7 +413,7 @@
 
 .suggestionsLead {
   margin: 0 0 var(--space-hair);
-  font-size: 0.75rem;
+  font-size: var(--text-fine);
   color: var(--ink-faint);
 }
 
@@ -427,7 +427,7 @@
   background: var(--fill-faint);
   color: var(--ink-quiet);
   font: inherit;
-  font-size: 0.8125rem;
+  font-size: var(--text-small);
 }
 
 .suggestion:hover {
@@ -522,7 +522,7 @@
 
 .messageSender {
   font-family: var(--font-data);
-  font-size: 0.6875rem;
+  font-size: var(--text-micro);
   font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -552,7 +552,7 @@
 
 .question {
   margin: 0;
-  font-size: 0.875rem;
+  font-size: var(--text-meta);
   line-height: 1.45;
   color: var(--ink-bright);
   text-wrap: pretty;
@@ -560,7 +560,7 @@
 
 .pending {
   margin: 0;
-  font-size: 0.8125rem;
+  font-size: var(--text-small);
   color: var(--ink-faint);
 }
 
@@ -571,7 +571,7 @@
  */
 .answer {
   margin: 0;
-  font-size: 0.875rem;
+  font-size: var(--text-meta);
   line-height: 1.55;
   color: var(--ink);
   text-wrap: pretty;
@@ -638,7 +638,7 @@
   width: 100%;
   border-collapse: collapse;
   margin: 0.5rem 0;
-  font-size: 0.8125rem;
+  font-size: var(--text-small);
 }
 
 .answer th,
@@ -663,7 +663,7 @@
   display: inline-flex;
   align-items: center;
   font-family: var(--font-data);
-  font-size: 0.6875rem;
+  font-size: var(--text-micro);
   font-weight: 500;
   letter-spacing: 0.02em;
   color: var(--ink-faint);
@@ -678,7 +678,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.25rem;
-  font-size: 0.75rem;
+  font-size: var(--text-fine);
   color: var(--ink-quiet);
   margin-inline-start: auto;
   user-select: none;
@@ -725,13 +725,13 @@
 }
 
 .matchLabel {
-  font-size: 0.75rem;
+  font-size: var(--text-fine);
   color: var(--ink-quiet);
 }
 
 .matchValue {
   font-variant-numeric: tabular-nums;
-  font-size: 0.875rem;
+  font-size: var(--text-meta);
   color: var(--ink-bright);
 }
 
@@ -740,7 +740,7 @@
   align-items: baseline;
   justify-content: space-between;
   gap: var(--space);
-  font-size: 0.6875rem;
+  font-size: var(--text-micro);
   color: var(--ink-faint);
 }
 
@@ -770,7 +770,7 @@
   border: 1px solid var(--rule);
   background: var(--fill-faint);
   color: var(--ink);
-  font-size: 0.75rem;
+  font-size: var(--text-fine);
   text-decoration: none;
 }
 
@@ -797,7 +797,7 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-hair);
-  font-size: 0.75rem;
+  font-size: var(--text-fine);
   color: var(--ink-faint);
 }
 
@@ -810,7 +810,7 @@
  */
 .caveatNote {
   margin: 0;
-  font-size: 0.75rem;
+  font-size: var(--text-fine);
   color: var(--ink-faint);
 }
 
@@ -831,7 +831,7 @@
   background: var(--surface);
   color: var(--ink);
   font: inherit;
-  font-size: 0.875rem;
+  font-size: var(--text-meta);
   line-height: 1.45;
 }
 
@@ -852,7 +852,7 @@
   background: var(--fill);
   color: var(--ink);
   font: inherit;
-  font-size: 0.8125rem;
+  font-size: var(--text-small);
 }
 
 .send:hover:not(:disabled) {
@@ -911,7 +911,7 @@
   justify-content: space-between;
   gap: var(--space);
   margin: 0;
-  font-size: 0.6875rem;
+  font-size: var(--text-micro);
   font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -921,7 +921,7 @@
 .breakdownState {
   text-transform: none;
   letter-spacing: normal;
-  font-size: 0.75rem;
+  font-size: var(--text-fine);
 }
 
 .breakdownCount {
@@ -951,7 +951,7 @@
   align-items: baseline;
   flex-wrap: wrap;
   gap: var(--space-hair);
-  font-size: 0.8125rem;
+  font-size: var(--text-small);
   color: var(--ink);
 }
 
@@ -968,12 +968,12 @@
 }
 
 .breakdownLevel {
-  font-size: 0.6875rem;
+  font-size: var(--text-micro);
   color: var(--ink-faint);
 }
 
 .breakdownWhy {
-  font-size: 0.75rem;
+  font-size: var(--text-fine);
   line-height: 1.45;
   color: var(--ink-quiet);
   text-wrap: pretty;
@@ -995,7 +995,7 @@
   background: var(--surface-float);
   border: 1px solid var(--rule-strong);
   border-radius: var(--radius-card);
-  font-size: 0.8125rem;
+  font-size: var(--text-small);
   color: var(--ink-quiet);
 }
 
@@ -1043,7 +1043,7 @@
   padding: 0.3rem 0.65rem;
   color: var(--ink);
   font: inherit;
-  font-size: 0.8125rem;
+  font-size: var(--text-small);
   font-weight: 500;
   transition: background 0.15s ease, border-color 0.15s ease;
 }
@@ -1061,7 +1061,7 @@
 }
 
 .modelPickerPlus {
-  font-size: 0.9375rem;
+  font-size: var(--text-sub);
   line-height: 1;
   color: var(--ink-quiet);
 }
@@ -1084,7 +1084,7 @@
   position: absolute;
   bottom: calc(100% + 0.5rem);
   left: 0;
-  z-index: 100;
+  z-index: var(--z-popover);
   width: 19.5rem;
   background: var(--surface-raised);
   border: 1px solid var(--rule-strong);
@@ -1152,7 +1152,7 @@
 
 .modelCheckmark {
   width: 1rem;
-  font-size: 0.875rem;
+  font-size: var(--text-meta);
   font-weight: 700;
   color: var(--signal);
   display: inline-block;
@@ -1166,7 +1166,7 @@
 }
 
 .modelPopoverItemTitle {
-  font-size: 0.8125rem;
+  font-size: var(--text-small);
   font-weight: 500;
   color: var(--ink-bright);
   white-space: nowrap;
@@ -1206,7 +1206,7 @@
 }
 
 .modelNotDownloadedTag {
-  font-size: 0.6875rem;
+  font-size: var(--text-micro);
   padding: 0.1rem 0.35rem;
   border-radius: var(--radius-pill);
   background: var(--fill);
@@ -1223,7 +1223,7 @@
 .modalBackdrop {
   position: fixed;
   inset: 0;
-  z-index: 10000;
+  z-index: var(--z-lightbox);
   background: var(--scrim);
   backdrop-filter: blur(6px);
   display: flex;
@@ -1246,7 +1246,7 @@
 
 .modalTitle {
   margin: 0;
-  font-size: 1rem;
+  font-size: var(--text-body);
   font-weight: 600;
   color: var(--ink-bright);
 }
@@ -1272,7 +1272,7 @@
   background: var(--fill-faint);
   color: var(--ink);
   font: inherit;
-  font-size: 0.8125rem;
+  font-size: var(--text-small);
   padding: 0.4rem 0.85rem;
   border-radius: var(--radius-control);
   cursor: pointer;
@@ -1289,7 +1289,7 @@
   background: var(--fill-strong);
   color: var(--ink-bright);
   font: inherit;
-  font-size: 0.8125rem;
+  font-size: var(--text-small);
   font-weight: 600;
   padding: 0.4rem 0.85rem;
   border-radius: var(--radius-control);
@@ -1320,7 +1320,7 @@
 .hostTabLink {
   display: inline-flex;
   align-items: center;
-  font-size: 0.6875rem;
+  font-size: var(--text-micro);
   font-weight: 600;
   color: var(--ink-quiet);
   padding: 3px 8px;
@@ -1345,7 +1345,7 @@
   border-bottom: 2px solid transparent;
   color: var(--ink-quiet);
   font: inherit;
-  font-size: 0.8125rem;
+  font-size: var(--text-small);
   font-weight: 500;
   padding: 8px 12px;
   cursor: pointer;
@@ -1371,7 +1371,7 @@
   .widget {
     inset-block-end: calc(4.35rem + env(safe-area-inset-bottom, 0px));
     inset-inline-end: 0.85rem;
-    z-index: 45;
+    z-index: var(--z-badge);
   }
 
   .launcher {
@@ -1407,7 +1407,7 @@
     width: 100vw !important;
     height: 100dvh !important;
     align-items: stretch !important;
-    z-index: 60 !important;
+    z-index: var(--z-overlay);
     background: var(--scrim);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
@@ -1446,12 +1446,12 @@
 
   .modeTab {
     padding: 6px 10px;
-    font-size: 0.75rem;
+    font-size: var(--text-fine);
     white-space: nowrap;
   }
 
   .hostTabLink {
-    font-size: 0.6875rem;
+    font-size: var(--text-micro);
     padding: 2px 7px;
     flex-shrink: 0;
   }
@@ -1468,7 +1468,7 @@
 
   .modelPickerTrigger {
     max-width: min(220px, 58vw);
-    font-size: 0.75rem;
+    font-size: var(--text-fine);
   }
 
   .modelPickerName {
@@ -1478,7 +1478,7 @@
   }
 
   .tokenCounter {
-    font-size: 0.6875rem;
+    font-size: var(--text-micro);
     white-space: nowrap;
     margin-inline-start: auto;
   }

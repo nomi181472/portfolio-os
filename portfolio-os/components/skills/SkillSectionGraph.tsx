@@ -431,7 +431,10 @@ export function SkillSectionGraph({ sectionTitle, skills }: SkillSectionGraphPro
                               tabIndex={0}
                               aria-label={`Select deliverable ${target.name}`}
                               onKeyDown={(e) => {
-                                if (e.key === 'Enter') router.push(target.href);
+                                if (e.key === 'Enter' || e.key === ' ') {
+                                  e.preventDefault();
+                                  router.push(target.href);
+                                }
                               }}
                             >
                               <div className={styles.mobileTargetLeft}>
@@ -653,7 +656,10 @@ export function SkillSectionGraph({ sectionTitle, skills }: SkillSectionGraphPro
                               tabIndex={0}
                               aria-label={`Select skill ${skill.name}`}
                               onKeyDown={(e) => {
-                                if (e.key === 'Enter') router.push(skill.href);
+                                if (e.key === 'Enter' || e.key === ' ') {
+                                  e.preventDefault();
+                                  router.push(skill.href);
+                                }
                               }}
                             >
                               <div className={styles.mobileTargetLeft}>

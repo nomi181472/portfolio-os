@@ -7,6 +7,7 @@ import { CATEGORIES } from '@/lib/categories';
 import { MetaphorMark } from '@/components/metaphors/MetaphorMark';
 import { CopyEntityButton } from '../CopyEntityButton';
 import type { ResolvedEntity } from '@/types/portfolio';
+import styles from './EntityHeader.module.css';
 
 export function EntityHeader({ entity }: { entity: ResolvedEntity }) {
   const data = entity.data as Record<string, unknown>;
@@ -23,31 +24,23 @@ export function EntityHeader({ entity }: { entity: ResolvedEntity }) {
     ? (data.links as Array<{ type?: string; url?: string; label?: string }>).find((l) => l.type === 'verification')
     : null;
 
+  const logoMedia = entity.data.media?.find((m) => m.url.includes('logo'));
+
   return (
-    <header style={{ marginBottom: 'var(--space-wide)' }}>
-      <p className="meta" style={{ marginBottom: 'var(--space-tight)' }}>{category.singular}</p>
-      <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-snug)', flexWrap: 'wrap' }}>
-        {entity.data.media?.find((m) => m.url.includes('logo')) ? (
-          <div style={{
-            width: 'clamp(36px, 8vw, 48px)',
-            height: 'clamp(36px, 8vw, 48px)',
-            borderRadius: '12px',
-            background: 'var(--surface-sunk)',
-            border: '1px solid var(--rule-strong)',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            padding: '6px',
-            flexShrink: 0,
-          }}>
+    <header className={styles.header}>
+      <p className={`meta ${styles.category}`}>{category.singular}</p>
+      <div className={styles.titleRow}>
+        {logoMedia ? (
+          <div className={styles.logoBox}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src={entity.data.media.find((m) => m.url.includes('logo'))!.url}
+              src={logoMedia.url}
               alt={`${entity.data.name} logo`}
-              style={{ width: '100%', height: '100%', objectFit: 'contain' }}
+              className={styles.logoImg}
             />
           </div>
         ) : null}
-        <h1 className="heading" style={{ margin: 0 }}>{entity.data.name}</h1>
+        <h1 className={`heading ${styles.heading}`}>{entity.data.name}</h1>
         {entity.kind === 'skills' && 'depth' in data && data.depth ? (
           <DepthBadge depth={String(data.depth)} />
         ) : null}
@@ -58,7 +51,7 @@ export function EntityHeader({ entity }: { entity: ResolvedEntity }) {
       ('venue' in data && data.venue) ||
       ('context' in data && data.context) ||
       ('location' in data && data.location) ? (
-        <p className="label" style={{ marginTop: 'var(--space-snug)', color: 'var(--ink-quiet)' }}>
+        <p className={`label ${styles.contextLabel}`}>
           {[
             'organisation' in data && data.organisation ? String(data.organisation) : null,
             'institution' in data && data.institution ? String(data.institution) : null,
@@ -72,30 +65,29 @@ export function EntityHeader({ entity }: { entity: ResolvedEntity }) {
       ) : null}
 
       {'authors' in data && Array.isArray(data.authors) && data.authors.length ? (
-        <p className="meta" style={{ marginTop: 'var(--space-hair)', color: 'var(--ink-faint)' }}>
+        <p className={`meta ${styles.authors}`}>
           {(data.authors as string[]).join(' · ')}
         </p>
       ) : null}
       {'citation' in data && data.citation ? (
-        <p className="meta" style={{ marginTop: 'var(--space-tight)', fontFamily: 'var(--font-data)' }}>
+        <p className={`meta ${styles.citation}`}>
           {String(data.citation)}
         </p>
       ) : null}
       {'tagline' in data && data.tagline ? (
-        <p className="lead" style={{ marginTop: 'var(--space-tight)' }}>{String(data.tagline)}</p>
+        <p className={`lead ${styles.lead}`}>{String(data.tagline)}</p>
       ) : entity.data.summary ? (
-        <p className="lead" style={{ marginTop: 'var(--space-tight)' }}>{entity.data.summary}</p>
+        <p className={`lead ${styles.lead}`}>{entity.data.summary}</p>
       ) : null}
 
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--space-loose)', marginTop: 'var(--space-loose)', alignItems: 'center' }}>
+      <div className={styles.metaRow}>
         <StatusBadge status={entity.data.status} />
         {entity.data.primaryAction ? (
           <a
             href={entity.data.primaryAction.url}
             target="_blank"
             rel="noreferrer"
-            className="control"
-            style={{ textDecoration: 'none' }}
+            className={`control ${styles.primaryLink}`}
           >
             {entity.data.primaryAction.label}
           </a>
@@ -103,25 +95,28 @@ export function EntityHeader({ entity }: { entity: ResolvedEntity }) {
         {'organisation' in data && data.organisation && (entity.kind === 'products' || entity.kind === 'projects') ? (
           <OrganisationBadge organisation={String(data.organisation)} />
         ) : null}
-        {'state' in data && data.state ? <span className="badge" data-state={String(data.state)}>{humanise(String(data.state))}</span> : null}
+        {'state' in data && data.state ? (
+          <span className="badge" data-state={String(data.state)}>
+            {humanise(String(data.state))}
+          </span>
+        ) : null}
         <SourceBadge source={data.source as never} />
         {periodLine ? <PeriodPulse text={periodLine} className="meta" repeat /> : null}
 
-        {/* Education Credentials & Official Verification Badges */}
         {entity.kind === 'education' ? (
           <>
             {'degree' in data && data.degree ? (
-              <span className="badge" style={{ fontFamily: 'var(--font-data)' }}>
+              <span className={`badge ${styles.monoBadge}`}>
                 Degree: {String(data.degree)}
               </span>
             ) : null}
             {'field' in data && data.field ? (
-              <span className="badge" style={{ fontFamily: 'var(--font-data)' }}>
+              <span className={`badge ${styles.monoBadge}`}>
                 Field: {String(data.field)}
               </span>
             ) : null}
             {'specialisation' in data && data.specialisation ? (
-              <span className="badge" style={{ fontFamily: 'var(--font-data)' }}>
+              <span className={`badge ${styles.monoBadge}`}>
                 Specialisation: {String(data.specialisation)}
               </span>
             ) : null}
@@ -130,18 +125,9 @@ export function EntityHeader({ entity }: { entity: ResolvedEntity }) {
                 href={verificationLink.url}
                 target="_blank"
                 rel="noreferrer"
-                className="badge"
-                style={{
-                  borderColor: 'var(--signal)',
-                  color: 'var(--signal)',
-                  textDecoration: 'none',
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: 4,
-                  fontWeight: 500,
-                }}
+                className={`badge ${styles.verifiedBadge}`}
               >
-                <span>✓</span> {verificationLink.label || 'Officially Verified'} ↗
+                <span aria-hidden="true">✓</span> {verificationLink.label || 'Officially Verified'} ↗
               </a>
             ) : null}
           </>
@@ -152,18 +138,19 @@ export function EntityHeader({ entity }: { entity: ResolvedEntity }) {
       </div>
 
       {entity.data.technologies.length ? (
-        <p className="row__tech" style={{ marginTop: 'var(--space-loose)' }}>
-          {entity.data.technologies.map((tech) => <span key={tech} className="tech">{tech}</span>)}
+        <p className={`row__tech ${styles.techRow}`}>
+          {entity.data.technologies.map((tech) => (
+            <span key={tech} className="tech">{tech}</span>
+          ))}
         </p>
       ) : null}
-      
-      {/* Experience Deliverables */}
+
       {entity.kind === 'experience' && entity.relations.some((r) => r.kind === 'products' || r.kind === 'projects') ? (
-        <section style={{ marginTop: 'var(--space-loose)', marginBottom: 'var(--space-wide)', padding: 'var(--space)', border: '1px solid var(--rule-strong)', borderRadius: '10px', background: 'var(--surface-raised)' }}>
-          <h3 className="label" style={{ color: 'var(--signal)', marginBottom: 'var(--space-snug)', display: 'flex', alignItems: 'center', gap: 'var(--space-tight)' }}>
+        <section className={styles.deliverablesBox}>
+          <h2 className={`label ${styles.deliverablesHeading}`}>
             <span>Master Deliverables (Products & Projects)</span>
-          </h3>
-          <div style={{ display: 'grid', gap: 'var(--space-snug)', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 16rem), 1fr))' }}>
+          </h2>
+          <div className={styles.deliverablesGrid}>
             {entity.relations
               .filter((r) => r.kind === 'products' || r.kind === 'projects')
               .map((item) => {
@@ -172,25 +159,16 @@ export function EntityHeader({ entity }: { entity: ResolvedEntity }) {
                   <Link
                     key={`${item.kind}:${item.id}`}
                     href={item.href}
-                    style={{
-                      display: 'flex',
-                      alignItems: 'center',
-                      gap: 'var(--space-snug)',
-                      padding: 'var(--space-snug) var(--space)',
-                      border: '1px solid var(--rule)',
-                      borderRadius: '6px',
-                      background: 'var(--surface-raised)',
-                      textDecoration: 'none',
-                    }}
+                    className={styles.deliverableCard}
                   >
-                    <span style={{ color: 'var(--signal)', display: 'flex', alignItems: 'center' }}>
+                    <span className={styles.deliverableIcon}>
                       <MetaphorMark name={itemCat.mark} size={20} />
                     </span>
                     <div>
-                      <span className="title" style={{ fontSize: 'var(--text-body)', color: 'var(--ink-bright)', display: 'block' }}>
+                      <span className={`title ${styles.deliverableTitle}`}>
                         {(item.name.split('—')[0] ?? item.name).trim()}
                       </span>
-                      <span className="meta" style={{ fontSize: 'var(--text-fine)', color: 'var(--ink-faint)' }}>
+                      <span className={`meta ${styles.deliverableMeta}`}>
                         {itemCat.singular} · View technical record →
                       </span>
                     </div>
@@ -201,13 +179,12 @@ export function EntityHeader({ entity }: { entity: ResolvedEntity }) {
         </section>
       ) : null}
 
-      {/* Education Deliverables (Research, Capstones, Publications) */}
       {entity.kind === 'education' && entity.relations.some((r) => r.kind === 'publications' || r.kind === 'research' || r.kind === 'projects') ? (
-        <section style={{ marginTop: 'var(--space-loose)', marginBottom: 'var(--space-wide)', padding: 'var(--space)', border: '1px solid var(--rule-strong)', borderRadius: '10px', background: 'var(--surface-raised)' }}>
-          <h3 className="label" style={{ color: 'var(--signal)', marginBottom: 'var(--space-snug)', display: 'flex', alignItems: 'center', gap: 'var(--space-tight)' }}>
+        <section className={styles.deliverablesBox}>
+          <h2 className={`label ${styles.deliverablesHeading}`}>
             <span>Academic Research, Capstones & Publications</span>
-          </h3>
-          <div style={{ display: 'grid', gap: 'var(--space-snug)', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 16rem), 1fr))' }}>
+          </h2>
+          <div className={styles.deliverablesGrid}>
             {entity.relations
               .filter((r) => r.kind === 'publications' || r.kind === 'research' || r.kind === 'projects')
               .map((item) => {
@@ -216,26 +193,17 @@ export function EntityHeader({ entity }: { entity: ResolvedEntity }) {
                   <Link
                     key={`${item.kind}:${item.id}`}
                     href={item.href}
-                    style={{
-                      display: 'flex',
-                      alignItems: 'center',
-                      gap: 'var(--space-snug)',
-                      padding: 'var(--space-snug) var(--space)',
-                      border: '1px solid var(--rule)',
-                      borderRadius: '6px',
-                      background: 'var(--surface-raised)',
-                      textDecoration: 'none',
-                    }}
+                    className={styles.deliverableCard}
                   >
-                    <span style={{ color: 'var(--signal)', display: 'flex', alignItems: 'center' }}>
+                    <span className={styles.deliverableIcon}>
                       <MetaphorMark name={itemCat.mark} size={20} />
                     </span>
                     <div>
-                      <span className="title" style={{ fontSize: 'var(--text-body)', color: 'var(--ink-bright)', display: 'block' }}>
+                      <span className={`title ${styles.deliverableTitle}`}>
                         {(item.name.split('—')[0] ?? item.name).trim()}
                       </span>
-                      <span className="meta" style={{ fontSize: 'var(--text-fine)', color: 'var(--ink-faint)' }}>
-                        {itemCat.singular} · View technical record →
+                      <span className={`meta ${styles.deliverableMeta}`}>
+                        {itemCat.singular} · View academic record →
                       </span>
                     </div>
                   </Link>

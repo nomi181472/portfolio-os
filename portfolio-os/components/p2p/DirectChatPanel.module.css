@@ -38,12 +38,12 @@
 }
 
 .dotOnline {
-  background: #10b981;
-  box-shadow: 0 0 8px #10b981;
+  background: var(--status-success);
+  box-shadow: 0 0 8px var(--status-success);
 }
 
 .dotAway {
-  background: #f59e0b;
+  background: var(--status-warning);
 }
 
 .dotOffline {

@@ -85,14 +85,37 @@
   --font-data: var(--font-data-loaded, 'IBM Plex Mono'), ui-monospace, 'SF Mono', Menlo, monospace;
 
   /* Modern scale with optical tracking */
+  --text-micro: 0.6875rem;
   --text-fine: 0.75rem;
   --text-small: 0.8125rem;
   --text-meta: 0.875rem;
+  --text-sub: 0.9375rem;
   --text-body: 1rem;
   --text-lead: 1.125rem;
+  --text-title-sm: 1.25rem;
   --text-title: clamp(1.2rem, 1rem + 1vw, 1.85rem);
   --text-heading: clamp(1.5rem, 1.15rem + 1.8vw, 3rem);
   --text-display: clamp(2.2rem, 1.4rem + 4vw, 5rem);
+
+  /* Semantic status & accent tokens (dark theme defaults) */
+  --status-success: #34d399;
+  --status-success-bg: rgba(16, 185, 129, 0.14);
+  --status-success-border: rgba(16, 185, 129, 0.35);
+  --status-warning: #fbbf24;
+  --status-warning-bg: rgba(245, 158, 11, 0.14);
+  --status-warning-border: rgba(245, 158, 11, 0.35);
+  --status-danger: #f87171;
+  --status-danger-bg: rgba(239, 68, 68, 0.14);
+  --status-danger-border: rgba(239, 68, 68, 0.35);
+  --status-info: #60a5fa;
+  --status-info-soft: #93c5fd;
+  --status-info-bg: rgba(96, 165, 250, 0.14);
+  --status-accent: #c084fc;
+  --status-accent-strong: #a855f7;
+  --status-teal: #2dd4bf;
+  --status-cyan: #67e8f9;
+  --status-sky: #38bdf8;
+  --status-rose: #fb7185;
 
   --touch-target-min: 44px;
 
@@ -133,9 +156,15 @@
   --gutter: clamp(1.25rem, 4vw, 4rem);
   --column-max: 74rem;
 
+  --z-base: 1;
+  --z-sticky: 10;
   --z-rail: 40;
+  --z-badge: 45;
   --z-overlay: 60;
   --z-menu: 80;
+  --z-popover: 100;
+  --z-modal: 9999;
+  --z-lightbox: 10000;
 
   color-scheme: dark;
 }
@@ -220,6 +249,26 @@
   --signal-quiet: #4b5563;
   --signal-wash: rgba(9, 10, 13, 0.06);
 
+  /* Semantic status & accent tokens tuned for light paper contrast */
+  --status-success: #047857;
+  --status-success-bg: rgba(4, 120, 87, 0.10);
+  --status-success-border: rgba(4, 120, 87, 0.28);
+  --status-warning: #b45309;
+  --status-warning-bg: rgba(180, 83, 9, 0.10);
+  --status-warning-border: rgba(180, 83, 9, 0.28);
+  --status-danger: #b91c1c;
+  --status-danger-bg: rgba(185, 28, 28, 0.10);
+  --status-danger-border: rgba(185, 28, 28, 0.28);
+  --status-info: #1d4ed8;
+  --status-info-soft: #1e40af;
+  --status-info-bg: rgba(29, 78, 216, 0.10);
+  --status-accent: #7e22ce;
+  --status-accent-strong: #6b21a8;
+  --status-teal: #0f766e;
+  --status-cyan: #0e7490;
+  --status-sky: #0369a1;
+  --status-rose: #be123c;
+
   --lift: 0 1px 0 rgba(255, 255, 255, 0.9) inset, 0 12px 32px -20px rgba(0, 0, 0, 0.15);
   --lift-subtle: 0 1px 0 rgba(255, 255, 255, 0.9) inset, 0 4px 16px -4px rgba(0, 0, 0, 0.08);
   --glow-subtle: 0 0 24px -4px rgba(0, 0, 0, 0.05);
@@ -260,6 +309,26 @@
   --signal-quiet: #e4e7ec;
   --signal-wash: rgba(255, 255, 255, 0.16);
 
+  /* High-contrast status tokens */
+  --status-success: #4ade80;
+  --status-success-bg: rgba(74, 222, 128, 0.18);
+  --status-success-border: #4ade80;
+  --status-warning: #facc15;
+  --status-warning-bg: rgba(250, 204, 21, 0.18);
+  --status-warning-border: #facc15;
+  --status-danger: #ff6b6b;
+  --status-danger-bg: rgba(255, 107, 107, 0.18);
+  --status-danger-border: #ff6b6b;
+  --status-info: #7dd3fc;
+  --status-info-soft: #bae6fd;
+  --status-info-bg: rgba(125, 211, 252, 0.18);
+  --status-accent: #d8b4fe;
+  --status-accent-strong: #c084fc;
+  --status-teal: #5eead4;
+  --status-cyan: #67e8f9;
+  --status-sky: #7dd3fc;
+  --status-rose: #fda4af;
+
   --lift: none;
   --lift-subtle: none;
   --glow-subtle: none;
@@ -295,6 +364,26 @@
   --signal: #6b3f1d;
   --signal-quiet: #7d5636;
   --signal-wash: rgba(107, 63, 29, 0.08);
+
+  /* Warm sepia-compatible status tokens */
+  --status-success: #166534;
+  --status-success-bg: rgba(22, 101, 52, 0.10);
+  --status-success-border: rgba(22, 101, 52, 0.28);
+  --status-warning: #92400e;
+  --status-warning-bg: rgba(146, 64, 14, 0.10);
+  --status-warning-border: rgba(146, 64, 14, 0.28);
+  --status-danger: #991b1b;
+  --status-danger-bg: rgba(153, 27, 27, 0.10);
+  --status-danger-border: rgba(153, 27, 27, 0.28);
+  --status-info: #1e40af;
+  --status-info-soft: #1e3a8a;
+  --status-info-bg: rgba(30, 64, 175, 0.10);
+  --status-accent: #6b21a8;
+  --status-accent-strong: #581c87;
+  --status-teal: #115e59;
+  --status-cyan: #155e75;
+  --status-sky: #075985;
+  --status-rose: #9f1239;
 
   --lift: 0 1px 0 rgba(255, 255, 255, 0.8) inset, 0 12px 32px -20px rgba(60, 42, 20, 0.22);
   --lift-subtle: 0 1px 0 rgba(255, 255, 255, 0.8) inset, 0 4px 16px -4px rgba(60, 42, 20, 0.12);

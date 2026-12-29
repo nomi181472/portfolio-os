@@ -1,5 +1,7 @@
 'use client';
 
+import styles from '../Analytics.module.css';
+
 function formatDuration(ms: number): string {
   if (!ms || ms <= 0) return '0s';
   const total = Math.round(ms / 1000);
@@ -25,227 +27,39 @@ interface KpiGridProps {
 
 export function KpiGrid({ kpis }: KpiGridProps) {
   return (
-    <div
-      className="analytics-kpi-grid"
-      style={{
-        display: 'grid',
-        gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))',
-        gap: 'var(--space-tight)',
-      }}
-    >
-      {/* Visitors */}
-      <div
-        style={{
-          background: 'var(--surface-raised)',
-          border: 'var(--border-hair) solid var(--rule)',
-          borderRadius: 'var(--radius-frame)',
-          padding: 'var(--space)',
-        }}
-      >
-        <div
-          style={{
-            fontSize: 'var(--text-fine)',
-            color: 'var(--ink-quiet)',
-            textTransform: 'uppercase',
-            letterSpacing: '0.04em',
-          }}
-        >
-          Unique Visitors
-        </div>
-        <div
-          className="analytics-kpi-value"
-          style={{
-            fontFamily: 'var(--font-data)',
-            fontSize: 'clamp(1.25rem, 4vw, 1.75rem)',
-            fontWeight: 600,
-            color: 'var(--signal)',
-            marginTop: '4px',
-          }}
-        >
+    <div className={styles.kpiGrid}>
+      <div className={styles.kpiCard}>
+        <div className={styles.kpiLabel}>Unique Visitors</div>
+        <div className={`${styles.kpiValue} ${styles.kpiValueSignal}`}>
           {kpis.uniqueVisitors.toLocaleString()}
         </div>
-        <div
-          style={{
-            fontSize: 'var(--text-fine)',
-            fontFamily: 'var(--font-data)',
-            color: 'var(--ink-faint)',
-            marginTop: '2px',
-          }}
-        >
-          HLL sketch estimation
-        </div>
+        <div className={styles.kpiHint}>HLL sketch estimation</div>
       </div>
 
-      {/* Page Views */}
-      <div
-        style={{
-          background: 'var(--surface-raised)',
-          border: 'var(--border-hair) solid var(--rule)',
-          borderRadius: 'var(--radius-frame)',
-          padding: 'var(--space)',
-        }}
-      >
-        <div
-          style={{
-            fontSize: 'var(--text-fine)',
-            color: 'var(--ink-quiet)',
-            textTransform: 'uppercase',
-            letterSpacing: '0.04em',
-          }}
-        >
-          Page Views
-        </div>
-        <div
-          className="analytics-kpi-value"
-          style={{
-            fontFamily: 'var(--font-data)',
-            fontSize: 'clamp(1.25rem, 4vw, 1.75rem)',
-            fontWeight: 600,
-            color: 'var(--ink-bright)',
-            marginTop: '4px',
-          }}
-        >
-          {kpis.pageViews.toLocaleString()}
-        </div>
-        <div
-          style={{
-            fontSize: 'var(--text-fine)',
-            fontFamily: 'var(--font-data)',
-            color: 'var(--ink-faint)',
-            marginTop: '2px',
-          }}
-        >
+      <div className={styles.kpiCard}>
+        <div className={styles.kpiLabel}>Page Views</div>
+        <div className={styles.kpiValue}>{kpis.pageViews.toLocaleString()}</div>
+        <div className={styles.kpiHint}>
           {(kpis.pageViews / Math.max(1, kpis.sessions)).toFixed(1)} views / session
         </div>
       </div>
 
-      {/* Total Sessions */}
-      <div
-        style={{
-          background: 'var(--surface-raised)',
-          border: 'var(--border-hair) solid var(--rule)',
-          borderRadius: 'var(--radius-frame)',
-          padding: 'var(--space)',
-        }}
-      >
-        <div
-          style={{
-            fontSize: 'var(--text-fine)',
-            color: 'var(--ink-quiet)',
-            textTransform: 'uppercase',
-            letterSpacing: '0.04em',
-          }}
-        >
-          Sessions
-        </div>
-        <div
-          className="analytics-kpi-value"
-          style={{
-            fontFamily: 'var(--font-data)',
-            fontSize: 'clamp(1.25rem, 4vw, 1.75rem)',
-            fontWeight: 600,
-            color: 'var(--ink-bright)',
-            marginTop: '4px',
-          }}
-        >
-          {kpis.sessions.toLocaleString()}
-        </div>
-        <div
-          style={{
-            fontSize: 'var(--text-fine)',
-            fontFamily: 'var(--font-data)',
-            color: 'var(--ink-faint)',
-            marginTop: '2px',
-          }}
-        >
-          {kpis.returningPercent}% returning
-        </div>
+      <div className={styles.kpiCard}>
+        <div className={styles.kpiLabel}>Sessions</div>
+        <div className={styles.kpiValue}>{kpis.sessions.toLocaleString()}</div>
+        <div className={styles.kpiHint}>{kpis.returningPercent}% returning</div>
       </div>
 
-      {/* Avg Duration */}
-      <div
-        style={{
-          background: 'var(--surface-raised)',
-          border: 'var(--border-hair) solid var(--rule)',
-          borderRadius: 'var(--radius-frame)',
-          padding: 'var(--space)',
-        }}
-      >
-        <div
-          style={{
-            fontSize: 'var(--text-fine)',
-            color: 'var(--ink-quiet)',
-            textTransform: 'uppercase',
-            letterSpacing: '0.04em',
-          }}
-        >
-          Avg Duration
-        </div>
-        <div
-          className="analytics-kpi-value"
-          style={{
-            fontFamily: 'var(--font-data)',
-            fontSize: 'clamp(1.25rem, 4vw, 1.75rem)',
-            fontWeight: 600,
-            color: 'var(--ink-bright)',
-            marginTop: '4px',
-          }}
-        >
-          {formatDuration(kpis.avgSessionDurationMs)}
-        </div>
-        <div
-          style={{
-            fontSize: 'var(--text-fine)',
-            fontFamily: 'var(--font-data)',
-            color: 'var(--ink-faint)',
-            marginTop: '2px',
-          }}
-        >
-          Active dwell time
-        </div>
+      <div className={styles.kpiCard}>
+        <div className={styles.kpiLabel}>Avg Duration</div>
+        <div className={styles.kpiValue}>{formatDuration(kpis.avgSessionDurationMs)}</div>
+        <div className={styles.kpiHint}>Active dwell time</div>
       </div>
 
-      {/* Interactions & Clicks */}
-      <div
-        style={{
-          background: 'var(--surface-raised)',
-          border: 'var(--border-hair) solid var(--rule)',
-          borderRadius: 'var(--radius-frame)',
-          padding: 'var(--space)',
-        }}
-      >
-        <div
-          style={{
-            fontSize: 'var(--text-fine)',
-            color: 'var(--ink-quiet)',
-            textTransform: 'uppercase',
-            letterSpacing: '0.04em',
-          }}
-        >
-          Clicks & Interactions
-        </div>
-        <div
-          className="analytics-kpi-value"
-          style={{
-            fontFamily: 'var(--font-data)',
-            fontSize: 'clamp(1.25rem, 4vw, 1.75rem)',
-            fontWeight: 600,
-            color: 'var(--ink-bright)',
-            marginTop: '4px',
-          }}
-        >
-          {kpis.clicks.toLocaleString()}
-        </div>
-        <div
-          style={{
-            fontSize: 'var(--text-fine)',
-            fontFamily: 'var(--font-data)',
-            color: 'var(--ink-faint)',
-            marginTop: '2px',
-          }}
-        >
-          {kpis.resumeDownloads} resume downloads
-        </div>
+      <div className={styles.kpiCard}>
+        <div className={styles.kpiLabel}>Clicks & Interactions</div>
+        <div className={styles.kpiValue}>{kpis.clicks.toLocaleString()}</div>
+        <div className={styles.kpiHint}>{kpis.resumeDownloads} resume downloads</div>
       </div>
     </div>
   );

@@ -185,7 +185,23 @@ export function VoiceMessagePlayer({ audioData, duration = 0, isSender = false }
           className={styles.waveform}
           ref={waveformRef}
           onClick={handleWaveformClick}
-          title="Click to seek"
+          role="slider"
+          tabIndex={0}
+          aria-label="Seek voice message"
+          aria-valuemin={0}
+          aria-valuemax={Math.round(safeTotal || 0)}
+          aria-valuenow={Math.round(currentTime || 0)}
+          onKeyDown={(e) => {
+            if (!audioRef.current || !Number.isFinite(safeTotal) || safeTotal <= 0) return;
+            if (e.key === 'ArrowRight') {
+              e.preventDefault();
+              audioRef.current.currentTime = Math.min(safeTotal, currentTime + 5);
+            } else if (e.key === 'ArrowLeft') {
+              e.preventDefault();
+              audioRef.current.currentTime = Math.max(0, currentTime - 5);
+            }
+          }}
+          title="Click or use arrow keys to seek"
         >
           {WAVE_BAR_HEIGHTS.map((h, i) => {
             const barPercent = (i / (WAVE_BAR_HEIGHTS.length - 1)) * 100;

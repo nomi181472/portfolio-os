@@ -13,6 +13,7 @@ import { ActivityHeatmap } from './panels/ActivityHeatmap';
 import { WebVitalsTable } from './panels/WebVitalsTable';
 
 import { BarChart } from './charts/BarChart';
+import styles from './Analytics.module.css';
 
 interface DashboardProps {
   initialSummary: Summary;
@@ -36,7 +37,7 @@ export function AnalyticsDashboard({
     selectedRange,
     selectedDeployment,
     isPending,
-    handleRangeOrDeploymentChange
+    handleRangeOrDeploymentChange,
   } = useDashboardData(initialSummary, initialTimeseries, initialHourlyTimeseries, deployments);
 
   const { activeCount, activeSections } = useLivePresence(initialSummary.live);
@@ -50,110 +51,49 @@ export function AnalyticsDashboard({
   }
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-loose)' }}>
-      <style>{`
-        @media (max-width: 640px) {
-          .analytics-header { flex-direction: column !important; align-items: flex-start !important; }
-          .analytics-header-right { width: 100% !important; justify-content: space-between !important; }
-          .analytics-filter-bar { flex-direction: column !important; align-items: stretch !important; }
-          .analytics-range-row { flex-wrap: wrap !important; }
-          .analytics-dep-row { flex-wrap: wrap !important; }
-          .analytics-metric-btns { flex-wrap: wrap !important; }
-          .analytics-kpi-grid { grid-template-columns: repeat(2, 1fr) !important; }
-          .analytics-chart-grid { grid-template-columns: 1fr !important; }
-          .analytics-breakdown-grid { grid-template-columns: 1fr !important; }
-          .analytics-engagement-grid { grid-template-columns: 1fr !important; }
-          .analytics-trend-header { flex-direction: column !important; align-items: flex-start !important; }
-          .analytics-section-table-wrap { overflow-x: auto !important; -webkit-overflow-scrolling: touch; }
-          .analytics-section-table { min-width: 520px; }
-          .analytics-kpi-value { font-size: 1.35rem !important; }
-        }
-        @media (max-width: 400px) {
-          .analytics-kpi-grid { grid-template-columns: 1fr !important; }
-        }
-      `}</style>
-
-      <header
-        className="analytics-header"
-        style={{
-          display: 'flex',
-          flexWrap: 'wrap',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          gap: 'var(--space)',
-          paddingBottom: 'var(--space)',
-          borderBottom: 'var(--border-hair) solid var(--rule)',
-        }}
-      >
+    <div className={styles.root}>
+      <header className={styles.header}>
         <LivePresenceCard activeCount={activeCount} activeSections={activeSections} />
-        <div className="analytics-header-right" style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-snug)' }}>
-          <span style={{ fontSize: 'var(--text-fine)', fontFamily: 'var(--font-data)', color: 'var(--ink-faint)' }}>
-            {adminEmail}
-          </span>
+        <div className={styles.headerRight}>
+          <span className={styles.adminEmail}>{adminEmail}</span>
           <form action={logoutAction}>
-            <button
-              type="submit"
-              style={{
-                background: 'transparent',
-                border: 'var(--border-hair) solid var(--rule)',
-                borderRadius: 'var(--radius-control)',
-                padding: '4px 10px',
-                fontSize: 'var(--text-small)',
-                color: 'var(--ink-quiet)',
-                cursor: 'pointer',
-              }}
-            >
+            <button type="submit" className={styles.signOutBtn}>
               Sign out
             </button>
           </form>
         </div>
       </header>
 
-      <div
-        className="analytics-filter-bar"
-        style={{
-          display: 'flex',
-          flexWrap: 'wrap',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          gap: 'var(--space)',
-          background: 'var(--surface-raised)',
-          padding: 'var(--space-tight) var(--space)',
-          border: 'var(--border-hair) solid var(--rule)',
-          borderRadius: 'var(--radius-frame)',
-        }}
-      >
-        <div className="analytics-range-row" style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-          <span style={{ fontSize: 'var(--text-fine)', color: 'var(--ink-faint)', textTransform: 'uppercase', marginRight: '4px' }}>Range:</span>
+      <div className={styles.filterBar}>
+        <div className={styles.rangeRow} role="group" aria-label="Time range filter">
+          <span className={`${styles.filterLabel} ${styles.rangeLabel}`}>Range:</span>
           {(['24h', '7d', '30d', 'all'] as const).map((r) => (
             <button
               key={r}
+              type="button"
               onClick={() => handleRangeOrDeploymentChange(r, selectedDeployment)}
               disabled={isPending}
-              style={{
-                padding: '3px 8px',
-                fontSize: 'var(--text-small)',
-                fontFamily: 'var(--font-data)',
-                borderRadius: 'var(--radius-control)',
-                border: selectedRange === r ? 'var(--border-hair) solid var(--signal)' : 'var(--border-hair) solid transparent',
-                background: selectedRange === r ? 'var(--signal-wash)' : 'transparent',
-                color: selectedRange === r ? 'var(--signal)' : 'var(--ink-quiet)',
-                cursor: 'pointer',
-              }}
+              aria-pressed={selectedRange === r}
+              className={`${styles.rangeBtn} ${selectedRange === r ? styles.rangeBtnActive : ''}`}
             >
               {r === '24h' ? '24 Hours' : r === '7d' ? '7 Days' : r === '30d' ? '30 Days' : 'All Time'}
             </button>
           ))}
         </div>
-        <div className="analytics-dep-row" style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-          <label style={{ fontSize: 'var(--text-fine)', color: 'var(--ink-faint)', textTransform: 'uppercase' }}>Deployment:</label>
+        <div className={styles.depRow}>
+          <label htmlFor="analytics-deployment" className={styles.filterLabel}>
+            Deployment:
+          </label>
           <select
+            id="analytics-deployment"
             value={selectedDeployment}
             onChange={(e) => handleRangeOrDeploymentChange(selectedRange, e.target.value)}
-            style={{ background: 'var(--surface-sunk)', border: 'var(--border-hair) solid var(--rule)', borderRadius: 'var(--radius-control)', color: 'var(--ink-bright)', fontSize: 'var(--text-small)', fontFamily: 'var(--font-data)', padding: '3px 8px', outline: 'none', cursor: 'pointer' }}
+            className={styles.select}
           >
             {deployments.map((d) => (
-              <option key={d.id} value={d.id}>{d.id} ({new Date(d.firstSeenAt).toLocaleDateString()})</option>
+              <option key={d.id} value={d.id}>
+                {d.id} ({new Date(d.firstSeenAt).toLocaleDateString()})
+              </option>
             ))}
           </select>
         </div>
@@ -161,25 +101,46 @@ export function AnalyticsDashboard({
 
       <KpiGrid kpis={summary.kpis} />
       <TimeSeriesPanel timeseries={timeseries} />
-      
-      <div className="analytics-chart-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(320px, 100%), 1fr))', gap: 'var(--space)' }}>
-        <section style={{ background: 'var(--surface-raised)', border: 'var(--border-hair) solid var(--rule)', borderRadius: 'var(--radius-frame)', padding: 'var(--space)' }}>
-          <BarChart title="Section Engagement (Views & Time)" data={summary.sections.map((s) => ({ key: `${s.section} (~${formatDuration(s.avgMs)})`, value: s.views }))} maxItems={8} emptyLabel="No section impressions recorded yet" />
+
+      <div className={styles.chartGrid}>
+        <section className={styles.panelCard}>
+          <BarChart
+            title="Section Engagement (Views & Time)"
+            data={summary.sections.map((s) => ({
+              key: `${s.section} (~${formatDuration(s.avgMs)})`,
+              value: s.views,
+            }))}
+            maxItems={8}
+            emptyLabel="No section impressions recorded yet"
+          />
         </section>
-        <section style={{ background: 'var(--surface-raised)', border: 'var(--border-hair) solid var(--rule)', borderRadius: 'var(--radius-frame)', padding: 'var(--space)' }}>
-          <BarChart title="Top Click Targets" data={summary.targets} maxItems={8} emptyLabel="No interactive clicks recorded yet" />
+        <section className={styles.panelCard}>
+          <BarChart
+            title="Top Click Targets"
+            data={summary.targets}
+            maxItems={8}
+            emptyLabel="No interactive clicks recorded yet"
+          />
         </section>
       </div>
 
       <DistributionGrid devices={summary.devices} browsers={summary.browsers} countries={summary.countries} />
       <ActivityHeatmap hourlyTimeseries={hourlyTimeseries} />
-      
-      <div className="analytics-engagement-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(320px, 100%), 1fr))', gap: 'var(--space)' }}>
-        <section style={{ background: 'var(--surface-raised)', border: 'var(--border-hair) solid var(--rule)', borderRadius: 'var(--radius-frame)', padding: 'var(--space)' }}>
-          <BarChart title="Scroll Depth Reached" data={summary.scroll.map((sc) => ({ key: `${sc.bucket}% Depth`, value: sc.count }))} emptyLabel="No scroll events recorded yet" />
+
+      <div className={styles.chartGrid}>
+        <section className={styles.panelCard}>
+          <BarChart
+            title="Scroll Depth Reached"
+            data={summary.scroll.map((sc) => ({ key: `${sc.bucket}% Depth`, value: sc.count }))}
+            emptyLabel="No scroll events recorded yet"
+          />
         </section>
-        <section style={{ background: 'var(--surface-raised)', border: 'var(--border-hair) solid var(--rule)', borderRadius: 'var(--radius-frame)', padding: 'var(--space)' }}>
-          <BarChart title="Traffic Sources (Referrers)" data={summary.referrers.length > 0 ? summary.referrers : summary.referrerHosts} emptyLabel="Direct visits / No external referrers" />
+        <section className={styles.panelCard}>
+          <BarChart
+            title="Traffic Sources (Referrers)"
+            data={summary.referrers.length > 0 ? summary.referrers : summary.referrerHosts}
+            emptyLabel="Direct visits / No external referrers"
+          />
         </section>
       </div>
 

@@ -489,14 +489,15 @@ export default function DirectHostPage() {
 
             {mismatchError ? (
               <div
+                role="alert"
                 style={{
                   marginBottom: '16px',
                   padding: '10px 14px',
                   borderRadius: '8px',
-                  background: 'rgba(239, 68, 68, 0.12)',
-                  border: '1px solid rgba(239, 68, 68, 0.3)',
-                  color: '#ef4444',
-                  fontSize: '0.8125rem',
+                  background: 'var(--status-danger-bg)',
+                  border: '1px solid var(--status-danger-border)',
+                  color: 'var(--status-danger)',
+                  fontSize: 'var(--text-small)',
                   lineHeight: 1.4,
                 }}
               >
@@ -505,8 +506,9 @@ export default function DirectHostPage() {
             ) : null}
 
             <div className={styles.fieldGroup}>
-              <label className={styles.label}>Email Address</label>
+              <label htmlFor="direct-host-email" className={styles.label}>Email Address</label>
               <input
+                id="direct-host-email"
                 type="email"
                 className={styles.input}
                 placeholder={expectedChannel?.emailMasked || 'user@example.com'}
@@ -520,8 +522,9 @@ export default function DirectHostPage() {
             </div>
 
             <div className={styles.fieldGroup}>
-              <label className={styles.label}>Secret Key / Passphrase</label>
+              <label htmlFor="direct-host-secret" className={styles.label}>Secret Key / Passphrase</label>
               <input
+                id="direct-host-secret"
                 type="password"
                 className={styles.input}
                 placeholder="Your secret key"
@@ -655,7 +658,7 @@ export default function DirectHostPage() {
           {/* Android Background Tips Drawer */}
           {showAndroidTips ? (
             <div className={styles.tipsCard}>
-              <h4>📱 Keeping Host Mode Online 24/7 on Android</h4>
+              <h2>📱 Keeping Host Mode Online 24/7 on Android</h2>
               <ol className={styles.tipsList}>
                 <li>
                   <strong>Set Battery to Unrestricted:</strong> Long press the Portfolio OS app icon → <em>App info</em> → <em>Battery</em> → Select <strong>Unrestricted</strong>. This prevents Android OS from putting the app to sleep in the background.
@@ -705,61 +708,80 @@ export default function DirectHostPage() {
                       : null;
 
                   return (
-                    <button
+                    <div
                       key={session.id}
-                      type="button"
                       className={`${styles.roomCard} ${
                         isActive ? styles.roomCardActive : ''
                       }`}
-                      onClick={() => handleSelectRoom(session.id)}
+                      style={{ display: 'flex', alignItems: 'flex-start', gap: 6 }}
                     >
-                      <div className={styles.roomCardHead}>
-                        <span className={styles.roomLabel}>
-                          {session.label}
-                          {session.p2pConnected ? (
-                            <span className={styles.p2pBadge} title="WebRTC P2P DataChannel Active">
-                              ⚡
-                            </span>
-                          ) : null}
-                        </span>
-                        <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                          {session.unreadCount > 0 ? (
-                            <span className={styles.roomCardBadge}>
-                              {session.unreadCount}
-                            </span>
-                          ) : null}
-                          <span className={styles.roomTime}>
-                            {new Date(session.lastActivity).toLocaleTimeString([], {
-                              hour: '2-digit',
-                              minute: '2-digit',
-                            })}
+                      <button
+                        type="button"
+                        onClick={() => handleSelectRoom(session.id)}
+                        style={{
+                          flex: 1,
+                          minWidth: 0,
+                          background: 'transparent',
+                          border: 'none',
+                          padding: 0,
+                          color: 'inherit',
+                          textAlign: 'left',
+                          cursor: 'pointer',
+                        }}
+                      >
+                        <div className={styles.roomCardHead}>
+                          <span className={styles.roomLabel}>
+                            {session.label}
+                            {session.p2pConnected ? (
+                              <span className={styles.p2pBadge} title="WebRTC P2P DataChannel Active">
+                                ⚡
+                              </span>
+                            ) : null}
                           </span>
-                          <span
-                            onClick={(e) => handleCloseRoom(session.id, e)}
-                            title="End room"
-                            style={{
-                              marginLeft: 4,
-                              opacity: 0.5,
-                              cursor: 'pointer',
-                              padding: '0 4px',
-                            }}
-                          >
-                            ×
-                          </span>
+                          <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+                            {session.unreadCount > 0 ? (
+                              <span className={styles.roomCardBadge}>
+                                {session.unreadCount}
+                              </span>
+                            ) : null}
+                            <span className={styles.roomTime}>
+                              {new Date(session.lastActivity).toLocaleTimeString([], {
+                                hour: '2-digit',
+                                minute: '2-digit',
+                              })}
+                            </span>
+                          </div>
                         </div>
-                      </div>
 
-                      <div className={styles.roomCardSnippet}>
-                        {lastMsg ? (
-                          <span>
-                            {lastMsg.sender === 'host' ? 'You: ' : ''}
-                            {lastMsg.text}
-                          </span>
-                        ) : (
-                          <span style={{ fontStyle: 'italic' }}>New connection initiated…</span>
-                        )}
-                      </div>
-                    </button>
+                        <div className={styles.roomCardSnippet}>
+                          {lastMsg ? (
+                            <span>
+                              {lastMsg.sender === 'host' ? 'You: ' : ''}
+                              {lastMsg.text}
+                            </span>
+                          ) : (
+                            <span style={{ fontStyle: 'italic' }}>New connection initiated…</span>
+                          )}
+                        </div>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={(e) => handleCloseRoom(session.id, e)}
+                        title="End room"
+                        aria-label={`End room with ${session.label}`}
+                        style={{
+                          background: 'transparent',
+                          border: 'none',
+                          color: 'inherit',
+                          opacity: 0.6,
+                          cursor: 'pointer',
+                          padding: '0 4px',
+                          flexShrink: 0,
+                        }}
+                      >
+                        ×
+                      </button>
+                    </div>
                   );
                 })}
               </div>

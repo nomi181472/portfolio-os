@@ -141,7 +141,7 @@
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #22c55e;
+  background: var(--status-success);
   box-shadow: 0 0 8px rgba(34, 197, 94, 0.6);
   flex-shrink: 0;
   animation: pulse 3s infinite ease-in-out;

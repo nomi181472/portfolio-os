@@ -1,7 +1,7 @@
 .lightboxOverlay {
   position: fixed;
   inset: 0;
-  z-index: 9999;
+  z-index: var(--z-modal);
   background: var(--scrim, rgba(3, 4, 6, 0.88));
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
@@ -29,7 +29,7 @@
   border-bottom: 1px solid var(--rule-strong);
   gap: var(--space-snug);
   flex-shrink: 0;
-  z-index: 10;
+  z-index: var(--z-sticky);
 }
 
 .lightboxTitleWrap {
@@ -432,7 +432,7 @@
 .fullscreenModal {
   position: fixed;
   inset: 0;
-  z-index: 10000;
+  z-index: var(--z-lightbox);
   background: var(--surface-sunk);
   display: flex;
   flex-direction: column;
