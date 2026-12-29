@@ -2117,6 +2117,64 @@
   ],
   "experience": [
     {
+      "id": "exp-botonetics",
+      "slug": "botonetics-founder-solution-engineer",
+      "name": "Founder & Solution Engineer at BOTONETICS SMC (Pvt.) Ltd.",
+      "organisation": "BOTONETICS SMC (Pvt.) Ltd.",
+      "role": "Founder & Solution Engineer",
+      "employmentType": "Self-employed",
+      "location": "Karachi, Pakistan",
+      "period": {
+        "startDate": "2026-12-13",
+        "ongoing": true
+      },
+      "impact": "Founded BOTONETICS SMC (Pvt.) Ltd., a single-member technology company architecting and shipping VAHID (interactive academic intelligence platform) and GYN Lite (edge computer vision product).",
+      "summary": "Leading product architecture, solution engineering, and full-lifecycle delivery across interactive AI research platforms and edge computer vision systems.",
+      "description": "Founded BOTONETICS SMC (Pvt.) Ltd. as Founder & Solution Engineer to design, architect, and ship specialized AI and computer vision products. Currently leading end-to-end engineering for VAHID (Visualized Academic Hub & Intelligence Discovery), an interactive evidence-grounded research platform live at vahid.botonetics.com, and GYN Lite, a lightweight computer vision product engineered for edge computing.",
+      "responsibilities": [
+        "Defining product architecture, technical roadmaps, and solution engineering across BOTONETICS SMC (Pvt.) Ltd. products.",
+        "Architecting and developing VAHID using Next.js 16, React 19, TypeScript, Tailwind CSS, and Python data-harvesting pipelines.",
+        "Engineering GYN Lite, optimizing computer vision inference pipelines for low-latency, resource-constrained edge computing hardware.",
+        "Managing end-to-end delivery, automated testing, deployment, and technical client/product operations."
+      ],
+      "achievements": [
+        "Incorporated BOTONETICS SMC (Pvt.) Ltd. and launched VAHID live at https://vahid.botonetics.com/ with interactive Object Detection and Metacognition research labs.",
+        "Architected GYN Lite for edge computer vision inference workloads."
+      ],
+      "systems": [
+        "VAHID",
+        "GYN Lite"
+      ],
+      "technologies": [
+        "Next.js",
+        "React",
+        "TypeScript",
+        "Tailwind CSS",
+        "Python",
+        "PyTorch",
+        "ONNX",
+        "TensorRT",
+        "Computer Vision",
+        "Edge Computing"
+      ],
+      "relatedSkills": [
+        "sk-arch",
+        "sk-leadership",
+        "sk-frontend-nextjs",
+        "sk-typescript",
+        "sk-python",
+        "sk-computer-vision",
+        "sk-pytorch-cuda",
+        "sk-onnx",
+        "sk-tensorrt"
+      ],
+      "relatedProducts": [
+        "prod-vahid",
+        "prod-gyn-lite"
+      ],
+      "featured": true
+    },
+    {
       "id": "exp-qbs",
       "slug": "qbs-co-technical-lead",
       "name": "Technical Lead at QBS Co.",
@@ -2126,7 +2184,8 @@
       "location": "Karachi, Pakistan",
       "period": {
         "startDate": "2024-02-01",
-        "ongoing": true
+        "endDate": "2026-12-12",
+        "ongoing": false
       },
       "impact": "Technical Lead and Solutions Architect across VERSEYE AI orchestration platform, AJEEK maintenance platform, and LOCKKEYZ IAM, cutting service kickoff boilerplate by 70-80%.",
       "summary": "Directing architecture, core platform engineering, and cloud modernization across enterprise computer vision, federated identity, and microservices.",
@@ -2313,6 +2372,128 @@
     }
   ],
   "products": [
+    {
+      "id": "prod-vahid",
+      "slug": "vahid",
+      "name": "VAHID",
+      "tagline": "Visualized Academic Hub & Intelligence Discovery — interactive, evidence-grounded research platform over paper corpora",
+      "category": "AI & Interactive Research Platforms",
+      "organisation": "BOTONETICS SMC (Pvt.) Ltd.",
+      "period": {
+        "startDate": "2026-12-13",
+        "ongoing": true
+      },
+      "status": "live",
+      "source": {
+        "type": "closed-source"
+      },
+      "summary": "Interactive, evidence-grounded research platform that turns curated academic paper corpora (Object Detection, Metacognition, and more) into hands-on simulations, timelines, and traceable knowledge workspaces.",
+      "description": "**VAHID** (Visualized Academic Hub & Intelligence Discovery) is a flagship product by BOTONETICS SMC (Pvt.) Ltd., live at https://vahid.botonetics.com/.\n\nEach lab ingests a curated corpus of academic papers and transforms it into a browsable, hands-on workspace where core mechanisms are explored through interactive simulations and every claim traces back to its source PDFs.\n\n**Active Labs**\n- **Object Detection Lab:** Covers 48 papers (2015–2026) from YOLO, SSD, and Faster R-CNN to DETR and anchor-free detectors, with interactive simulations for IoU, NMS, Focal Loss, Hungarian assignment, feature pyramids, and edge scenarios.\n- **Metacognition Lab:** Covers 100 papers (2011–2026) with a concept map, four-era evolution timeline, open problems, control loop explorer, and provenance audit.",
+      "features": [
+        {
+          "name": "Interactive Mechanism Simulations",
+          "detail": "Hands-on widgets for IoU, NMS, anchor vs. anchor-free designs, focal loss, Hungarian assignment, deformable attention, feature pyramids, and edge scenarios."
+        },
+        {
+          "name": "Evidence-Grounded Corpus Provenance",
+          "detail": "Every concept, problem lifecycle, and claim resolves directly to audited paper records and source PDFs."
+        },
+        {
+          "name": "Multi-Lab Modular Architecture",
+          "detail": "Built with Next.js 16 App Router, React 19, TypeScript, Tailwind CSS 4, and reproducible Python corpus-harvesting pipelines."
+        }
+      ],
+      "media": [],
+      "links": [
+        {
+          "label": "VAHID Live Platform",
+          "url": "https://vahid.botonetics.com/",
+          "type": "website"
+        }
+      ],
+      "technologies": [
+        "Next.js",
+        "React",
+        "TypeScript",
+        "Tailwind CSS",
+        "Zod",
+        "Mermaid",
+        "Vitest",
+        "Playwright",
+        "Python"
+      ],
+      "tags": [
+        "Research Platform",
+        "Interactive Simulations",
+        "Object Detection",
+        "Metacognition",
+        "Next.js",
+        "BOTONETICS"
+      ],
+      "relatedExperience": [
+        "exp-botonetics"
+      ],
+      "relatedSkills": [
+        "sk-frontend-nextjs",
+        "sk-typescript",
+        "sk-python",
+        "sk-arch",
+        "sk-playwright"
+      ],
+      "featured": true
+    },
+    {
+      "id": "prod-gyn-lite",
+      "slug": "gyn-lite",
+      "name": "GYN Lite",
+      "tagline": "Computer vision product engineered for low-latency edge computing deployments",
+      "category": "Edge Computer Vision",
+      "organisation": "BOTONETICS SMC (Pvt.) Ltd.",
+      "period": {
+        "startDate": "2026-12-13",
+        "ongoing": true
+      },
+      "status": "in-development",
+      "source": {
+        "type": "closed-source"
+      },
+      "summary": "Lightweight computer vision product by BOTONETICS SMC (Pvt.) Ltd. designed for real-time, resource-efficient inference on edge computing devices.",
+      "description": "**GYN Lite** is a computer vision product under active development at BOTONETICS SMC (Pvt.) Ltd., purpose-built for edge computing environments where low latency, compact model footprints, and reliable on-device inference are critical.",
+      "features": [
+        {
+          "name": "Edge-Optimized Computer Vision Inference",
+          "detail": "Engineered for constrained edge hardware with optimized model execution and low-latency processing."
+        }
+      ],
+      "media": [],
+      "links": [],
+      "technologies": [
+        "Python",
+        "PyTorch",
+        "ONNX",
+        "TensorRT",
+        "Computer Vision",
+        "Edge Computing"
+      ],
+      "tags": [
+        "Computer Vision",
+        "Edge Computing",
+        "Inference Optimization",
+        "BOTONETICS"
+      ],
+      "relatedExperience": [
+        "exp-botonetics"
+      ],
+      "relatedSkills": [
+        "sk-computer-vision",
+        "sk-python",
+        "sk-pytorch-cuda",
+        "sk-onnx",
+        "sk-tensorrt",
+        "sk-arch"
+      ],
+      "featured": true
+    },
     {
       "id": "prod-verseye",
       "slug": "verseye",
