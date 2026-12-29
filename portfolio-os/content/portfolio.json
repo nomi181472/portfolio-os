@@ -2151,9 +2151,13 @@
         "TypeScript",
         "Tailwind CSS",
         "Python",
-        "PyTorch",
+        "Dart",
+        "Flutter",
+        "C++",
+        "Kotlin",
+        "NCNN",
+        "LiteRT",
         "ONNX",
-        "TensorRT",
         "Computer Vision",
         "Edge Computing"
       ],
@@ -2163,10 +2167,12 @@
         "sk-frontend-nextjs",
         "sk-typescript",
         "sk-python",
-        "sk-computer-vision",
-        "sk-pytorch-cuda",
+        "sk-dart",
+        "sk-flutter",
+        "sk-cpp",
+        "sk-litert",
         "sk-onnx",
-        "sk-tensorrt"
+        "sk-computer-vision"
       ],
       "relatedProducts": [
         "prod-vahid",
@@ -2468,10 +2474,13 @@
       "media": [],
       "links": [],
       "technologies": [
-        "Python",
-        "PyTorch",
+        "Dart",
+        "Flutter",
+        "C++",
+        "Kotlin",
+        "NCNN",
+        "LiteRT",
         "ONNX",
-        "TensorRT",
         "Computer Vision",
         "Edge Computing"
       ],
@@ -2479,17 +2488,21 @@
         "Computer Vision",
         "Edge Computing",
         "Inference Optimization",
+        "Flutter",
+        "NCNN",
+        "LiteRT",
         "BOTONETICS"
       ],
       "relatedExperience": [
         "exp-botonetics"
       ],
       "relatedSkills": [
-        "sk-computer-vision",
-        "sk-python",
-        "sk-pytorch-cuda",
+        "sk-dart",
+        "sk-flutter",
+        "sk-cpp",
+        "sk-litert",
         "sk-onnx",
-        "sk-tensorrt",
+        "sk-computer-vision",
         "sk-arch"
       ],
       "featured": true
