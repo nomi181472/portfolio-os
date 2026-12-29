@@ -12,7 +12,7 @@
 
 import { existsSync, statSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { execSync } from 'node:child_process';
+import { execFileSync } from 'node:child_process';
 
 const PORTFOLIO_PATH = resolve(process.cwd(), 'content/portfolio.json');
 const DB_PATH = resolve(process.cwd(), 'portfolio.db');
@@ -36,7 +36,8 @@ if (!filesExist) {
 } else {
   console.log('🔄 content/portfolio.json has changed since last index. Running indexing...');
 }
-execSync('node_modules/.bin/tsx scripts/index-portfolio.ts', {
+const tsxCli = resolve(process.cwd(), 'node_modules', 'tsx', 'dist', 'cli.mjs');
+execFileSync(process.execPath, [tsxCli, 'scripts/index-portfolio.ts'], {
   stdio: 'inherit',
   env: { ...process.env, VERCEL: '1' },
 });

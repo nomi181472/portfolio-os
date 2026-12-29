@@ -6,12 +6,11 @@
 FROM node:22-bookworm-slim AS base
 WORKDIR /app
 
-# Install build dependencies required for native compilation and curl for healthcheck
+# Install build dependencies required for native compilation
 RUN apt-get update && apt-get install -y --no-install-recommends \
     python3 \
     make \
     g++ \
-    curl \
     && rm -rf /var/lib/apt/lists/*
 
 # ------------------------------------------------------------------------------
@@ -23,7 +22,7 @@ COPY package.json package-lock.json ./
 RUN npm ci
 
 # ------------------------------------------------------------------------------
-# 3. Builder stage: Validate, build application & run test suite
+# 3. Builder stage: Run tests and build standalone Next.js output
 # ------------------------------------------------------------------------------
 FROM base AS builder
 WORKDIR /app
@@ -36,13 +35,13 @@ ENV NEXT_TELEMETRY_DISABLED=1
 # Execute tests during build to ensure regression-free container artifacts
 RUN npm test
 
-# Build Next.js application
+# Build Next.js application (also regenerates portfolio.db if absent via check-index.ts)
 RUN npm run build
 
 # ------------------------------------------------------------------------------
-# 4. Production Runner stage: Hardened, production-ready non-root container
+# 4. Production Runner stage: Minimal standalone non-root container
 # ------------------------------------------------------------------------------
-FROM base AS runner
+FROM node:22-bookworm-slim AS runner
 WORKDIR /app
 
 ENV NODE_ENV=production
@@ -50,29 +49,20 @@ ENV NEXT_TELEMETRY_DISABLED=1
 ENV PORT=3000
 ENV HOSTNAME="0.0.0.0"
 
+# Install only curl for container healthchecks (no build toolchain in runner)
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    curl \
+    && rm -rf /var/lib/apt/lists/*
+
 # Create non-root system user
 RUN groupadd --system --gid 1001 nodejs && \
     useradd --system --uid 1001 -g nodejs nextjs
 
-# Copy runtime essentials, config, source modules, and tests
-COPY --from=builder /app/package.json ./package.json
-COPY --from=builder /app/node_modules ./node_modules
-COPY --from=builder /app/.next ./.next
-COPY --from=builder /app/public ./public
-COPY --from=builder /app/content ./content
-COPY --from=builder /app/portfolio.db ./portfolio.db
-COPY --from=builder /app/next.config.mjs ./next.config.mjs
-COPY --from=builder /app/app ./app
-COPY --from=builder /app/lib ./lib
-COPY --from=builder /app/types ./types
-COPY --from=builder /app/config ./config
-COPY --from=builder /app/components ./components
-COPY --from=builder /app/styles ./styles
-COPY --from=builder /app/tests ./tests
-COPY --from=builder /app/tsconfig.json ./tsconfig.json
-
-# Enforce secure file permissions
-RUN chown -R nextjs:nodejs /app
+# Copy only standalone runtime output and required static/data assets
+COPY --from=builder --chown=nextjs:nodejs /app/.next/standalone ./
+COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static
+COPY --from=builder --chown=nextjs:nodejs /app/public ./public
+COPY --from=builder --chown=nextjs:nodejs /app/portfolio.db ./portfolio.db
 
 USER nextjs
 
@@ -82,4 +72,4 @@ EXPOSE 3000
 HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
   CMD curl -f http://localhost:3000/api/p2p/channel || exit 1
 
-CMD ["npm", "run", "start"]
+CMD ["node", "server.js"]

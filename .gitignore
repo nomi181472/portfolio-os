@@ -1,2 +1,27 @@
+# Existing ignores
 issues_collections/
 /notebooks
+
+# Environment & secrets
+.env
+.env*.local
+!.env.example
+
+# SQLite databases
+*.db
+*.db-shm
+*.db-wal
+
+# Node / Next.js build artifacts
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+
+# Python cache
+__pycache__/
+*.pyc
+
+# OS files
+.DS_Store
+Thumbs.db

@@ -9,13 +9,20 @@ const deploymentTimestamp =
   Date.now().toString();
 
 const nextConfig = {
+  output: 'standalone',
   env: {
     NEXT_PUBLIC_DEPLOYMENT_ID: deploymentId,
     NEXT_PUBLIC_DEPLOYMENT_TIMESTAMP: deploymentTimestamp,
   },
   images: {
-    // Forked users point media anywhere. Allow https by default; tighten if you self-host.
-    remotePatterns: [{ protocol: 'https', hostname: '**' }],
+    // Allowlisted hosts used by portfolio media & GitHub raw assets.
+    // Forks using another CDN or host should add it explicitly here.
+    remotePatterns: [
+      { protocol: 'https', hostname: 'raw.githubusercontent.com' },
+      { protocol: 'https', hostname: 'avatars.githubusercontent.com' },
+      { protocol: 'https', hostname: 'nomanali.online' },
+      { protocol: 'https', hostname: '**.nomanali.online' },
+    ],
   },
   outputFileTracingIncludes: {
     '/api/**/*': ['./portfolio.db', './public/data/vectors.json'],

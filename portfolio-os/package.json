@@ -3,6 +3,9 @@
   "version": "1.0.0",
   "private": true,
   "description": "A forkable, data-driven personal technology OS. Content lives in portfolio.json; the app is the renderer.",
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "dev": "next dev",
     "index": "tsx scripts/index-portfolio.ts --with-embeddings",
@@ -11,7 +14,7 @@
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "validate": "tsx scripts/validate.ts",
-    "test": "NODE_OPTIONS='--conditions=react-server' tsx --test tests/*.test.ts",
+    "test": "node scripts/run-tests.mjs",
     "check:server": "node scripts/check-server-freshness.mjs",
     "setup:hooks": "mkdir -p ../.git/hooks && cp scripts/pre-commit.sh ../.git/hooks/pre-commit && chmod +x ../.git/hooks/pre-commit"
   },
