@@ -20,29 +20,20 @@ const PayloadSchema = z.union([
 
 export const dynamic = 'force-dynamic';
 
-const CORS_HEADERS = {
-  'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Methods': 'POST, OPTIONS',
-  'Access-Control-Allow-Headers': 'Content-Type',
-};
-
 export async function OPTIONS() {
-  return new NextResponse(null, {
-    status: 204,
-    headers: CORS_HEADERS,
-  });
+  return new NextResponse(null, { status: 204 });
 }
 
 export async function POST(request: NextRequest) {
   try {
     const rawBody = await request.json().catch(() => null);
     if (!rawBody) {
-      return new NextResponse(null, { status: 400, headers: CORS_HEADERS });
+      return new NextResponse(null, { status: 400 });
     }
 
     const parsed = PayloadSchema.safeParse(rawBody);
     if (!parsed.success) {
-      return new NextResponse(null, { status: 400, headers: CORS_HEADERS });
+      return new NextResponse(null, { status: 400 });
     }
 
     const headers = request.headers;
@@ -56,7 +47,9 @@ export async function POST(request: NextRequest) {
 
     for (const wire of parsed.data) {
       const normalized = normalizeEvent(wire, {
-        deploymentId: wire.d || currentDep,
+        // Always attribute events to the server's deployment id so clients cannot
+        // poison or evict entries from the bounded deployment registry.
+        deploymentId: currentDep,
         country,
         browser,
         os,
@@ -66,12 +59,9 @@ export async function POST(request: NextRequest) {
       manager.track(normalized);
     }
 
-    return new NextResponse(null, {
-      status: 204,
-      headers: CORS_HEADERS,
-    });
+    return new NextResponse(null, { status: 204 });
   } catch {
     // Analytics is non-critical: never fail the caller (§47)
-    return new NextResponse(null, { status: 204, headers: CORS_HEADERS });
+    return new NextResponse(null, { status: 204 });
   }
 }

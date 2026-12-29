@@ -32,6 +32,8 @@ export interface ISignalingStore {
 
 const SIGNAL_TTL_MS = 60_000; // 60 seconds
 const HEARTBEAT_TTL_SECONDS = 240; // 4 minutes
+const MAX_SIGNALS_PER_CHANNEL = 100;
+const MAX_CHANNELS = 500;
 
 /**
  * Filter helper matching signal envelope to intended recipient and timestamp.
@@ -83,8 +85,17 @@ export class InMemorySignalingStore implements ISignalingStore {
 
   async pushSignal(channelId: string, signal: SignalEnvelope): Promise<void> {
     this.pruneExpired(channelId);
+    if (!this.signalsByChannel.has(channelId) && this.signalsByChannel.size >= MAX_CHANNELS) {
+      const oldestChannel = this.signalsByChannel.keys().next().value;
+      if (oldestChannel !== undefined) {
+        this.signalsByChannel.delete(oldestChannel);
+      }
+    }
     const list = this.signalsByChannel.get(channelId) || [];
     list.push(signal);
+    if (list.length > MAX_SIGNALS_PER_CHANNEL) {
+      list.splice(0, list.length - MAX_SIGNALS_PER_CHANNEL);
+    }
     this.signalsByChannel.set(channelId, list);
   }
 
@@ -124,6 +135,7 @@ export class UpstashRedisSignalingStore implements ISignalingStore {
   private async executePipeline<T = unknown>(commands: Array<Array<string | number>>): Promise<T[]> {
     const res = await fetch(`${this.url}/pipeline`, {
       method: 'POST',
+      signal: AbortSignal.timeout(5_000),
       headers: {
         Authorization: `Bearer ${this.token}`,
         'Content-Type': 'application/json',

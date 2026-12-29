@@ -24,12 +24,19 @@ export function adminLoginEnabled(): boolean {
   return adminCredentials() !== null;
 }
 
+let ephemeralDevSecret: string | null = null;
+
 function secret(): string {
   const configured = process.env.ANALYTICS_ADMIN_SECRET?.trim();
   if (configured) return configured;
-  const creds = adminCredentials();
-  // Non-empty derived fallback so a missing secret cannot create empty-HMAC tokens.
-  return createHash('sha256').update(`${creds?.email ?? ''}:${creds?.password ?? ''}`).digest('hex');
+  if (process.env.NODE_ENV === 'production') {
+    throw new Error('ANALYTICS_ADMIN_SECRET must be set in production.');
+  }
+  // Never derive signing keys from login credentials; use a random per-process fallback in dev/test.
+  if (!ephemeralDevSecret) {
+    ephemeralDevSecret = randomBytes(32).toString('hex');
+  }
+  return ephemeralDevSecret;
 }
 
 function digest(password: string): Buffer {

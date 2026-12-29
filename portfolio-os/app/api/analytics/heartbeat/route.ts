@@ -9,7 +9,7 @@ import { z } from 'zod';
 import { normalizeEvent } from '@/lib/analytics/events';
 import { getAnalyticsManager } from '@/lib/analytics/singleton';
 import { deploymentId } from '@/lib/analytics/deployment';
-import { UUID_RE, sanitizeKey } from '@/lib/analytics/shared';
+import { UUID_RE } from '@/lib/analytics/shared';
 
 const HeartbeatSchema = z.object({
   v: z.string().regex(UUID_RE),
@@ -28,19 +28,20 @@ export async function POST(request: NextRequest) {
     if (parsed.success) {
       const data = parsed.data;
       const manager = getAnalyticsManager();
+      const currentDep = deploymentId();
       manager.track(
         normalizeEvent(
           {
             v: data.v,
             s: data.s,
-            d: data.d ? sanitizeKey(data.d, 40) : deploymentId(),
+            d: currentDep,
             t: 'heartbeat',
             ts: Date.now(),
             p: data.p ?? '/',
             sec: data.sec,
           },
           {
-            deploymentId: data.d ? sanitizeKey(data.d, 40) : deploymentId(),
+            deploymentId: currentDep,
             country: 'XX',
             browser: 'other',
             os: 'other',

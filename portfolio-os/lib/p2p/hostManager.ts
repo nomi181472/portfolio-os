@@ -265,6 +265,7 @@ export class HostMultiPeerManager {
           channelId: this.channelId,
           role: 'host',
           clientId: 'host',
+          secretKey: this.secretKey,
           since: this.lastPollTimestamp,
         }),
       });

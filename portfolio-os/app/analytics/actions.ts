@@ -1,7 +1,7 @@
 'use server';
 
 import { redirect } from 'next/navigation';
-import { cookies } from 'next/headers';
+import { cookies, headers } from 'next/headers';
 
 import {
   adminCredentials,
@@ -9,6 +9,7 @@ import {
   issueSessionToken,
   verifyCredentials,
 } from '@/lib/analytics/auth';
+import { checkRateLimit, getClientKey } from '@/lib/rateLimit';
 
 export type LoginState =
   | { status: 'idle' }
@@ -29,6 +30,16 @@ export async function loginAction(
       status: 'needs-credentials',
       message:
         'Admin credentials are not configured (ANALYTICS_ADMIN_EMAIL / ANALYTICS_ADMIN_PASSWORD in environment).',
+    };
+  }
+
+  const hdrs = await headers();
+  const clientIp = getClientKey(hdrs);
+  const rl = checkRateLimit(`analytics:login:${clientIp}`, 10, 15 * 60_000);
+  if (!rl.ok) {
+    return {
+      status: 'invalid',
+      message: 'Too many login attempts. Please try again later.',
     };
   }
 

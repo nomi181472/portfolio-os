@@ -12,6 +12,7 @@ import {
   issueSessionToken,
   adminLoginEnabled,
 } from '@/lib/analytics/auth';
+import { checkRateLimit, getClientKey } from '@/lib/rateLimit';
 
 const LoginSchema = z.object({
   email: z.string().email(),
@@ -25,6 +26,15 @@ export async function POST(request: NextRequest) {
     return NextResponse.json(
       { error: 'Admin authentication is not configured on this instance.' },
       { status: 403 }
+    );
+  }
+
+  const clientIp = getClientKey(request.headers);
+  const rl = checkRateLimit(`analytics:login:${clientIp}`, 10, 15 * 60_000);
+  if (!rl.ok) {
+    return NextResponse.json(
+      { error: 'Too many login attempts. Please try again later.' },
+      { status: 429, headers: { 'Retry-After': String(rl.retryAfterSec) } }
     );
   }
 
@@ -46,7 +56,7 @@ export async function POST(request: NextRequest) {
     name: adminCookieName,
     value: token,
     httpOnly: true,
-    sameSite: 'lax',
+    sameSite: 'strict',
     secure: process.env.NODE_ENV === 'production',
     expires: new Date(expiresAt),
     path: '/',

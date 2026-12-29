@@ -18,8 +18,12 @@ export async function GET(request: NextRequest) {
 
   const searchParams = request.nextUrl.searchParams;
   const deploymentId = searchParams.get('deploymentId') || undefined;
-  const from = searchParams.get('from') ? Number(searchParams.get('from')) : undefined;
-  const to = searchParams.get('to') ? Number(searchParams.get('to')) : undefined;
+  const rawFrom = searchParams.get('from');
+  const rawTo = searchParams.get('to');
+  const parsedFrom = rawFrom !== null ? Number(rawFrom) : undefined;
+  const parsedTo = rawTo !== null ? Number(rawTo) : undefined;
+  const from = parsedFrom !== undefined && Number.isFinite(parsedFrom) ? parsedFrom : undefined;
+  const to = parsedTo !== undefined && Number.isFinite(parsedTo) ? parsedTo : undefined;
   const section = searchParams.get('section') || undefined;
 
   const manager = getAnalyticsManager();

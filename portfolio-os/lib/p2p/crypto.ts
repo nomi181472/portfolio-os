@@ -119,22 +119,25 @@ const STORAGE_KEY = 'portfolio_p2p_host_credentials';
 export function getStoredHostCredentials(): { email: string; secretKey: string } | null {
   if (typeof window === 'undefined') return null;
   try {
-    const raw = localStorage.getItem(STORAGE_KEY) || sessionStorage.getItem(STORAGE_KEY);
+    // Only read session-scoped credentials; never persist secrets long-term in localStorage.
+    const raw = sessionStorage.getItem(STORAGE_KEY);
     if (!raw) return null;
-    return JSON.parse(raw);
+    const parsed = JSON.parse(raw) as { email?: unknown; secretKey?: unknown };
+    if (typeof parsed.email !== 'string' || typeof parsed.secretKey !== 'string') {
+      return null;
+    }
+    return { email: parsed.email, secretKey: parsed.secretKey };
   } catch {
     return null;
   }
 }
 
-export function storeHostCredentials(email: string, secretKey: string, remember: boolean = true): void {
+export function storeHostCredentials(email: string, secretKey: string, _remember: boolean = false): void {
   if (typeof window === 'undefined') return;
   const data = JSON.stringify({ email: email.trim().toLowerCase(), secretKey });
-  if (remember) {
-    localStorage.setItem(STORAGE_KEY, data);
-  } else {
-    sessionStorage.setItem(STORAGE_KEY, data);
-  }
+  // Keep host secrets strictly in sessionStorage so closing the tab clears them.
+  localStorage.removeItem(STORAGE_KEY);
+  sessionStorage.setItem(STORAGE_KEY, data);
 }
 
 export function clearHostCredentials(): void {

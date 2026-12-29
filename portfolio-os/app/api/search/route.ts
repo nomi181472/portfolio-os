@@ -26,6 +26,7 @@ import type { NextRequest } from 'next/server';
 import { getPortfolio } from '@/lib/source';
 import { buildIndex, search, type SearchRecord } from '@/lib/search';
 import { getPortfolioRepository } from '@/lib/repositories/server';
+import { checkRateLimit, getClientKey } from '@/lib/rateLimit';
 
 export const dynamic = 'force-dynamic';
 
@@ -53,9 +54,26 @@ function getIndex(): Promise<SearchRecord[]> {
  * 2. With `q`: Runs SQLite FTS5 BM25 search over portfolio.db chunks and entities,
  *    returning structured results matching Specification Section 32 & 34.
  */
+const MAX_SEARCH_QUERY_LENGTH = 200;
+
 export async function GET(request: NextRequest) {
   try {
+    const clientIp = getClientKey(request.headers);
+    const rl = checkRateLimit(`search:${clientIp}`, 60, 60_000);
+    if (!rl.ok) {
+      return NextResponse.json(
+        { error: 'Too many search requests. Please try again later.' },
+        { status: 429, headers: { 'Retry-After': String(rl.retryAfterSec) } },
+      );
+    }
+
     const query = request.nextUrl.searchParams.get('q') ?? '';
+    if (query.length > MAX_SEARCH_QUERY_LENGTH) {
+      return NextResponse.json(
+        { error: `Search query exceeds maximum length of ${MAX_SEARCH_QUERY_LENGTH} characters.` },
+        { status: 400 },
+      );
+    }
     const format = request.nextUrl.searchParams.get('format') ?? '';
 
     // If query is present, attempt SQLite FTS5 search, falling back to in-memory index
@@ -96,8 +114,9 @@ export async function GET(request: NextRequest) {
       },
     });
   } catch (error) {
+    console.error('[api/search] Search index error:', error);
     return NextResponse.json(
-      { error: 'Search index unavailable.', detail: error instanceof Error ? error.message : String(error) },
+      { error: 'Search index unavailable.' },
       { status: 500 },
     );
   }
